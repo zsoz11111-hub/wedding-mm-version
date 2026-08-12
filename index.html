@@ -9,21 +9,17 @@
     <title>모바일 청첩장</title>
     
     <style>
-        /* 폰트 가져오기: @import는 다른 CSS 규칙보다 먼저 작성해야 정상 적용됩니다. */
         @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
         @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+KR:wght@400;500;600;700&display=swap');
 
         @font-face {
             font-family: 'GyeonggiBatang';
             src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/GyeonggiBatang.woff') format('woff');
-            font-weight: normal;
-            font-style: normal;
-            font-display: swap;
+            font-weight: normal; font-style: normal; font-display: swap;
         }
 
-        /* [디자인 설정 영역] */
         :root {
-            --main-color: #f7cac9; /* 포인트 색상 (분홍) */
+            --main-color: #f7cac9; 
             --bg-color: #ffffff;
             --text-color: #333333;
             --gray-text: #666666;
@@ -37,10 +33,9 @@
             background-color: #f5f5f5;
             color: var(--text-color);
             line-height: 1.6;
-            overflow-x: hidden; /* 가로 스크롤 방지 */
+            overflow-x: hidden; 
         }
 
-        /* 컨테이너 */
         .container {
             max-width: 500px;
             margin: 0 auto;
@@ -51,475 +46,268 @@
             padding-bottom: 60px; 
         }
 
-        /* 1. 메인 커버 */
+        /* 메인 커버: 사진이 잘리지 않도록 img 태그 구조 및 오버레이 적용 */
         .cover {
             position: relative;
             width: 100%;
-            height: 100vh;
-            background-image: url('main.jpg');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding-bottom: 80px;
+            background-color: #ffffff;
             text-align: center;
+            overflow: hidden;
+        }
+        .cover-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .cover-text-box {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 20px 30px 20px;
+            background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
             color: #fff;
-            text-shadow: 1px 1px 10px rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 8px rgba(0,0,0,0.7);
         }
         .cover-title {
-            display: block;
-            width: calc(100% - 32px);
-            max-width: 460px;
-            margin: 0 auto 24px;
-            padding: 0 4px;
+            display: block; width: calc(100% - 32px); max-width: 460px;
+            margin: 0 auto 6px; padding: 0 4px;
             font-family: 'Great Vibes', cursive;
-            font-size: clamp(2.15rem, 8.8vw, 2.85rem);
-            font-weight: 400;
-            letter-spacing: 0;
-            line-height: 1.15;
-            white-space: nowrap;
-            overflow: hidden;
-            text-align: center;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.38);
+            font-size: clamp(2rem, 8vw, 2.6rem);
+            font-weight: 400; letter-spacing: 0; line-height: 1.15;
+            white-space: nowrap; overflow: hidden;
+            text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
         .cover-names {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 24px;
-            letter-spacing: 1.5px;
+            font-family: 'Noto Serif KR', serif; font-size: 1.8rem;
+            font-weight: 600; margin-bottom: 10px; letter-spacing: 1.5px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
         .cover-date {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 1.08rem;
-            font-weight: 500;
-            opacity: 0.96;
-            letter-spacing: 0.3px;
-            line-height: 1.75;
+            font-family: 'Noto Serif KR', serif; font-size: 1rem;
+            font-weight: 500; opacity: 0.98; letter-spacing: 0.3px; line-height: 1.5;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
-
         .cover-place {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 1.02rem;
-            font-weight: 500;
-            line-height: 1.65;
-            letter-spacing: 0.2px;
-            margin-top: 2px;
+            font-family: 'Noto Serif KR', serif; font-size: 0.95rem;
+            font-weight: 500; line-height: 1.5; letter-spacing: 0.2px; margin-top: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
         }
 
-
-        /* 섹션 공통 */
         .section { padding: 50px 20px; text-align: center; border-bottom: 1px solid #eee; }
         .sec-title { color: var(--main-color); font-size: 1.1rem; font-weight: bold; margin-bottom: 25px; letter-spacing: 1px; font-family: 'Pretendard', sans-serif; }
 
-        /* 인사말, 달력 */
-        .greeting { font-size: 0.95rem; color: var(--gray-text); line-height: 2.2; margin-bottom: 30px;}
+        .greeting { 
+            font-size: 0.95rem; 
+            color: var(--gray-text); 
+            line-height: 2.2; 
+            margin-bottom: 30px;
+            word-break: keep-all; 
+        }
         .highlight-name { font-weight: bold; color: #000; font-size: 1.1rem; }
+        
         .calendar-box { border: 1px solid #eee; padding: 20px; border-radius: 10px; margin: 20px 10px; }
-        .calendar-title {
-            font-family: 'Noto Serif KR', serif;
-            font-size: 2.65rem;
-            margin-bottom: 2px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            line-height: 1.2;
-            color: #d99692;
+        .calendar-title { font-family: 'Noto Serif KR', serif; font-size: 2.65rem; margin-bottom: 2px; font-weight: 700; letter-spacing: 1px; line-height: 1.2; color: #d99692; }
+        .calendar-time { font-family: 'Noto Serif KR', serif; font-size: 1.15rem; font-weight: 400; margin-bottom: 30px; color: #d99692; letter-spacing: -0.2px; }
+        .calendar-place { font-family: 'Noto Serif KR', serif; font-size: 1.35rem; font-weight: 600; line-height: 1.65; color: #111; letter-spacing: -0.5px; }
+        .calendar-divider { width: 48px; height: 1px; margin: 22px auto 4px; background: #ead6d6; }
+
+        /* 혼주 소개 - 이름 정중앙 정렬 적용 */
+        .family-card {
+            max-width: 390px; margin: 0 auto; padding: 25px 22px;
+            border: 1px solid #eee; border-radius: 14px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.035);
         }
-
-        /* 연락처 섹션 스타일 */
-        .contact-photo-area { display: flex; gap: 15px; margin-bottom: 30px; }
-        .contact-photo-box { flex: 1; }
-        .contact-photo { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; background: #eee; margin-bottom: 10px; }
-        .contact-label { font-size: 0.9rem; color: #666; font-weight: bold; }
-        .contact-icon{
-            width:82px;
-            height:82px;
-            margin:0 auto 10px;
-            border-radius:50%;
-            background:#fff;
-            border:1px solid #f0d7d7;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            box-shadow:0 2px 8px rgba(0,0,0,.05);
+        .family-row {
+            display: flex; justify-content: center; align-items: center; width: 100%; padding: 18px 0;
         }
-
-        .contact-list { text-align: left; padding: 0 10px; }
-        .contact-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px dashed #eee; }
-        .contact-name { font-weight: bold; font-size: 1rem; }
-        .contact-role { font-size: 0.8rem; color: #999; margin-left: 5px; }
-        .contact-btns { display: flex; gap: 5px; }
-        .btn-call, .btn-sms { padding: 8px 12px; border-radius: 20px; font-size: 0.8rem; text-decoration: none; font-weight: bold; display: flex; align-items: center; }
-        .btn-call { background: #e8f5e9; color: #2e7d32; } 
-        .btn-sms { background: #fff3e0; color: #e65100; } 
-
-        /* 지도 버튼 */
-        .map-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
-        .btn { padding: 12px 20px; border-radius: 5px; text-decoration: none; font-size: 0.9rem; flex: 1; text-align: center; }
-        .btn-naver { background-color: #03C75A; color: #fff; }
-        .btn-kakao { background-color: #FEE500; color: #000; }
-
-        /* 계좌번호 */
-        .account-btn { width: 100%; padding: 15px; background-color: #f9f9f9; border: none; border-bottom: 1px solid #eee; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; font-family: 'Pretendard', sans-serif; }
-        .account-info { display: none; padding: 20px; background-color: #fff; font-size: 0.9rem; color: #555; text-align: left; }
-        .copy-btn { float: right; background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; border: none; }
-
-        /* 기타 요소 */
-        .footer { position: absolute; bottom: 20px; left: 20px; font-size: 0.7rem; color: #cccccc; font-family: 'Pretendard', sans-serif; background: none; padding: 0; text-align: left; }
+        .family-row + .family-row { border-top: 1px solid #eee; }
         
-        /* === BGM 컨트롤러 영역 (개선됨) === */
-        .music-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            z-index: 999;
-            background-color: rgba(255, 255, 255, 0.9);
-            padding: 4px;
-            border-radius: 30px;
-            border: 1px solid #eee;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        .family-side {
+            flex: 0 0 70px; font-family: 'Pretendard', sans-serif;
+            font-size: 0.85rem; font-weight: 700; color: #d99692;
+            text-align: center; margin-right: 15px;
         }
-        .music-btn {
-            width: 40px;
-            height: 40px;
-            background: none;
-            border: none;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            cursor: pointer;
-            font-size: 20px;
+        .family-text {
+            flex: 0 0 170px; 
+            text-align: center; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            line-height: 1.8; 
+            color: #555; 
+            font-size: 0.93rem;
         }
-        .music-on { animation: spin 3s linear infinite; color: var(--main-color); }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-/* 라이트박스 */
-        .lightbox { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.95); justify-content: center; align-items: center; }
-        .lightbox-content {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 92vw;
-            max-height: 84vh;
-            object-fit: contain;
-            object-position: center center;
-            border-radius: 5px;
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
-            background: transparent;
+        .family-text strong { 
+            color: #111; 
+            font-size: 1.12rem; 
+            font-weight: 700; 
+            margin-left: 0; 
+            margin-top: 2px; 
         }
-        .close-lightbox { position: absolute; top: 20px; right: 30px; color: #f1f1f1; font-size: 40px; font-weight: bold; cursor: pointer; z-index: 1001; }
-        .arrow { cursor: pointer; position: absolute; top: 50%; width: auto; padding: 16px; margin-top: -30px; color: white; font-weight: bold; font-size: 30px; transition: 0.3s; user-select: none; z-index: 1001; }
-        .prev { left: 10px; border-radius: 0 3px 3px 0; }
-        .next { right: 10px; border-radius: 3px 0 0 3px; }
-        .arrow:hover { background-color: rgba(0,0,0,0.5); }
-        
-        /* 꽃잎 날리기 스타일 */
-        .petal {
-            position: fixed; top: -20px; z-index: 9999; pointer-events: none;
-            opacity: 0.8; will-change: transform;
-        }
-        .petal.type1 { width: 10px; height: 10px; background: #ffd1dc; border-radius: 2px; animation: fall-sway1 linear infinite; }
-        .petal.type2 { width: 8px; height: 8px; background: #fff0f5; border-radius: 2px; animation: fall-sway2 linear infinite; }
-        .petal.type3 { width: 12px; height: 12px; background: #ffb7c5; border-radius: 2px; animation: fall-sway3 linear infinite; }
+        .family-parent { color: #777; letter-spacing: -0.2px; font-size: 0.85rem; }
 
-        @keyframes fall-sway1 {
-            0% { transform:translateY(0) rotate(0deg) translateX(0); opacity:1; }
-            100% { transform:translateY(105vh) rotate(360deg) translateX(20px); opacity:0; }
-        }
-        @keyframes fall-sway2 {
-            0% { transform:translateY(0) rotate(0deg) translateX(0); opacity:1; }
-            100% { transform:translateY(105vh) rotate(-180deg) translateX(-15px); opacity:0; }
-        }
-        @keyframes fall-sway3 {
-            0% { transform:translateY(0) rotate(0deg) translateX(0); opacity:1; }
-            100% { transform:translateY(105vh) rotate(720deg) translateX(10px); opacity:0; }
-        }
-    
-        /* 예식일 D-day */
-        .wedding-dday {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 190px;
-            margin: 16px auto 18px;
-            padding: 11px 20px;
-            border: 1px solid rgba(247, 202, 201, 0.8);
-            border-radius: 999px;
-            background: linear-gradient(135deg, #fff8f8, #fdeaea);
-            color: #9b6262;
-            font-size: 0.92rem;
-            font-weight: 700;
-            box-shadow: 0 4px 12px rgba(247, 202, 201, 0.25);
-        }
-
-        /* 신랑측·신부측 동시 연락처 */
-        .contact-dual {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 6px;
-        }
-        .contact-side {
-            overflow: hidden;
-            border: 1px solid #eee;
-            border-radius: 14px;
-            background: #fff;
-        }
-        .contact-side-title {
-            padding: 10px 6px;
-            background: #8f9aa5;
-            color: #fff;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-        }
-        .contact-mini-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 64px;
-            padding: 10px 9px;
-            border-bottom: 1px solid #eee;
-        }
+        /* 연락처 및 기타 */
+        .contact-dual { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+        .contact-side { overflow: hidden; border: 1px solid #eee; border-radius: 14px; background: #fff; }
+        .contact-side-title { padding: 10px 6px; background: #8f9aa5; color: #fff; font-size: 0.78rem; font-weight: 700; letter-spacing: -0.3px; }
+        .contact-mini-row { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 10px 9px; border-bottom: 1px solid #eee; }
         .contact-mini-row:last-child { border-bottom: none; }
         .contact-person { min-width: 0; text-align: left; line-height: 1.25; }
         .contact-person .contact-name { display: block; font-size: 0.88rem; white-space: nowrap; }
         .contact-person .contact-role { display: block; margin: 3px 0 0; font-size: 0.7rem; color: #999; white-space: nowrap; }
         .contact-icon-btns { display: flex; gap: 5px; margin-left: 5px; }
-        .contact-icon-btns a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 30px;
-            height: 30px;
-            border: 1px solid #ddd;
-            border-radius: 50%;
+        .contact-icon-btns a { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid #ddd; border-radius: 50%; color: #777; text-decoration: none; font-size: 0.92rem; background: #fff; }
+        
+        .map-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .btn { padding: 12px 20px; border-radius: 5px; text-decoration: none; font-size: 0.9rem; flex: 1; text-align: center; }
+        .btn-naver { background-color: #03C75A; color: #fff; }
+        .btn-kakao { background-color: #FEE500; color: #000; }
+        
+        /* 지도 주소 카드 디자인 스타일 */
+        .location-address-box {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background-color: #faf9f9;
+            border: 1px solid #f0e6e6;
+            border-radius: 12px;
+            text-align: center;
+            font-family: 'Pretendard', sans-serif;
+        }
+        .location-address-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 4px;
+        }
+        .location-address-desc {
+            font-size: 0.85rem;
             color: #777;
-            text-decoration: none;
-            font-size: 0.92rem;
-            background: #fff;
         }
 
-        /* 갤러리 */
+        .account-btn { width: 100%; padding: 15px; background-color: #f9f9f9; border: none; border-bottom: 1px solid #eee; text-align: left; font-size: 1rem; cursor: pointer; display: flex; justify-content: space-between; font-family: 'Pretendard', sans-serif; }
+        .account-info { display: none; padding: 20px; background-color: #fff; font-size: 0.9rem; color: #555; text-align: left; }
+        .copy-btn { float: right; background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; cursor: pointer; border: none; }
+
+        .wedding-dday { display: inline-flex; align-items: center; justify-content: center; min-width: 190px; margin: 16px auto 18px; padding: 11px 20px; border: 1px solid rgba(247, 202, 201, 0.8); border-radius: 999px; background: linear-gradient(135deg, #fff8f8, #fdeaea); color: #9b6262; font-size: 0.92rem; font-weight: 700; box-shadow: 0 4px 12px rgba(247, 202, 201, 0.25); }
+
+        .music-container { position: fixed; top: 20px; right: 20px; display: flex; align-items: center; gap: 8px; z-index: 999; background-color: rgba(255, 255, 255, 0.9); padding: 4px; border-radius: 30px; border: 1px solid #eee; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .music-btn { width: 40px; height: 40px; background: none; border: none; display: flex; justify-content: center; align-items: center; cursor: pointer; font-size: 20px; }
+        .music-on { animation: spin 3s linear infinite; color: var(--main-color); }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .footer { position: absolute; bottom: 20px; left: 20px; font-size: 0.7rem; color: #cccccc; font-family: 'Pretendard', sans-serif; background: none; padding: 0; text-align: left; }
+
+        /* 갤러리 그리드 */
         .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
         .gallery-img { width: 100%; aspect-ratio: 1 / 1; height: auto; object-fit: cover; display: block; border-radius: 4px; cursor: pointer; }
 
-        /* 확대 시 방향별 고정 크기 + 중앙 기준 꽉 채우기 */
-        .lightbox-content {
-            display: block;
-            object-position: center center;
-            background: #111;
+        /* 갤러리 확대 화면 */
+        .lightbox { 
+            display: none; 
+            position: fixed; 
+            z-index: 1000; 
+            left: 0; top: 0; 
+            width: 100vw; height: 100dvh; 
+            background-color: #050505; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            align-items: center; 
         }
-
-        /* 세로 사진은 모두 같은 세로형 크기 */
-        .lightbox-content.portrait {
-            width: min(72vw, 540px);
-            height: min(80vh, 760px);
-            max-width: 72vw;
-            max-height: 80vh;
-            object-fit: cover;
-        }
-
-        /* 가로 사진은 모두 같은 가로형 크기 */
-        .lightbox-content.landscape {
-            width: min(92vw, 900px);
-            height: min(58vh, 540px);
-            max-width: 92vw;
-            max-height: 58vh;
-            object-fit: cover;
-        }
-
-        /* 정사각형 사진 */
-        .lightbox-content.square {
-            width: min(82vw, 650px);
-            height: min(82vw, 650px);
-            max-width: 82vw;
-            max-height: 78vh;
-            object-fit: cover;
-        }
-
-        @media (max-width: 380px) {
-            .contact-dual { gap: 6px; }
-            .contact-mini-row { padding: 9px 6px; }
-            .contact-icon-btns a { width: 27px; height: 27px; font-size: 0.82rem; }
-            .contact-person .contact-name { font-size: 0.8rem; }
-        }
-    
         
-
-    
-        
-
-    
-        /* 새 갤러리 확대 보기 */
-        .lightbox {
-            padding: 54px 12px 24px;
+        .close-lightbox { 
+            position: absolute; 
+            top: calc(15px + env(safe-area-inset-top, 0px)); 
+            right: 20px; 
+            color: #fff; 
+            font-size: 40px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            z-index: 1005; 
         }
+        
+        .arrow { 
+            cursor: pointer; 
+            position: absolute; 
+            top: 45%; 
+            transform: translateY(-50%);
+            color: white; 
+            font-weight: bold; 
+            font-size: 35px; 
+            padding: 15px;
+            user-select: none; 
+            z-index: 1005; 
+        }
+        .prev { left: 5px; }
+        .next { right: 5px; }
 
         .lightbox-content {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 92vw;
-            max-height: 84vh;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            height: calc(100dvh - 150px);
             object-fit: contain;
-            object-position: center center;
-            border-radius: 5px;
-            background: transparent;
-        }
-
-        /* 모바일 */
-        @media (max-width: 600px) {
-            .lightbox {
-                padding: 52px 4px 20px;
-            }
-
-            .lightbox-content {
-                max-width: 96vw;
-                max-height: 86vh;
-            }
-
-            .arrow {
-                padding: 16px;
-                font-size: 30px;
-            }
-
-            .prev { left: 0; }
-            .next { right: 0; }
-        }
-
-    
-        /* 방향별 고정 확대 크기 */
-        .lightbox-content {
-            object-fit: cover !important;
-            object-position: center center !important;
-            background: #111;
+            margin: auto;
+            touch-action: none;
         }
 
         .lightbox-content.portrait {
-            width: min(68vw, 520px) !important;
-            height: min(82vh, 760px) !important;
-            max-width: 68vw !important;
-            max-height: 82vh !important;
+            width: 100vw !important;
+            max-width: 500px !important;
+            aspect-ratio: 3 / 4 !important; 
+            height: auto !important; 
+            max-height: calc(100dvh - 160px) !important;
+            object-fit: cover !important; 
+            object-position: center center !important; 
         }
-
-        .lightbox-content.landscape {
-            width: min(92vw, 900px) !important;
-            height: min(56vh, 520px) !important;
-            max-width: 92vw !important;
-            max-height: 56vh !important;
-        }
-
+        
+        .lightbox-content.landscape,
         .lightbox-content.square {
-            width: min(78vw, 650px) !important;
-            height: min(78vw, 650px) !important;
-            max-width: 78vw !important;
-            max-height: 78vh !important;
+            width: 100vw !important;
+            height: calc(100dvh - 160px) !important;
+            object-fit: contain !important;
         }
 
-        @media (max-width: 600px) {
-            .lightbox-content.portrait {
-                width: 82vw !important;
-                height: 74vh !important;
-                max-width: 82vw !important;
-                max-height: 74vh !important;
-            }
-
-            .lightbox-content.landscape {
-                width: 96vw !important;
-                height: 56vw !important;
-                max-width: 96vw !important;
-                max-height: 54vh !important;
-            }
-
-            .lightbox-content.square {
-                width: 88vw !important;
-                height: 88vw !important;
-                max-width: 88vw !important;
-                max-height: 72vh !important;
-            }
+        .lightbox-thumb-strip {
+            width: 100%;
+            min-height: 150px;
+            background: #111;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 10px calc(15px + env(safe-area-inset-bottom, 0px));
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            box-sizing: border-box;
+            border-top: 1px solid #222;
         }
+        .lightbox-thumb-strip::-webkit-scrollbar { display: none; }
 
-
-        /* 갤러리 확대 화면에서 추가 확대 방지 */
-        .lightbox-content {
-            touch-action: none;
-            user-select: none;
-            -webkit-user-select: none;
-            -webkit-touch-callout: none;
-        }
-
-
-        .calendar-time,
-        .calendar-place,
-        .calendar-address {
-            font-family: 'Noto Serif KR', serif;
-        }
-
-        .calendar-time {
-            font-size: 1.15rem;
-            font-weight: 400;
-            margin-bottom: 30px;
-            color: #d99692;
-            letter-spacing: -0.2px;
-        }
-
-        .calendar-place {
-            font-size: 1.35rem;
-            font-weight: 600;
-            line-height: 1.65;
-            color: #111;
-            letter-spacing: -0.5px;
-        }
-
-        .calendar-address {
-            margin-top: 7px;
-            font-size: 0.9rem;
-            line-height: 1.65;
-            color: #777;
-        }
-
-        .calendar-divider {
-            width: 48px;
-            height: 1px;
-            margin: 22px auto 4px;
-            background: #ead6d6;
-        }
-
-        @media (max-width: 600px) {
-            .cover-title { font-size: clamp(2.05rem, 10.5vw, 2.65rem); }
-            .cover-names { font-size: 1.72rem; }
-            .cover-date { font-size: 1rem; }
-            .cover-place { font-size: 0.96rem; }
-            .calendar-title { font-size: 2.35rem; }
-        }
-
-
-
-        /* BGM 볼륨 슬라이더 */
-        .music-container { padding: 4px 12px 4px 4px; }
-        .volume-slider {
-            width: 60px;
-            height: 4px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: #ddd;
-            border-radius: 2px;
-            outline: none;
+        .lightbox-thumb {
+            flex: 0 0 115px;
+            width: 115px;
+            height: 115px;
+            padding: 0;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            background: transparent;
             cursor: pointer;
         }
-        .volume-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-            background: var(--main-color);
-            cursor: pointer;
+        .lightbox-thumb.active { border-color: #f7cac9; }
+        .lightbox-thumb img {
+            display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;
         }
+
+        /* 꽃잎 날리기 스타일 */
+        .petal { position: fixed; top: -20px; z-index: 9999; pointer-events: none; opacity: 0.8; will-change: transform; }
+        .petal.type1 { width: 10px; height: 10px; background: #ffd1dc; border-radius: 100% 0 100% 0; animation: fall-sway1 linear infinite; }
+        .petal.type2 { width: 8px; height: 8px; background: #fff0f5; border-radius: 50%; animation: fall-sway2 linear infinite; }
+        .petal.type3 { width: 12px; height: 12px; background: #ffb7c5; border-radius: 100% 50% 100% 50%; animation: fall-sway3 linear infinite; }
+        @keyframes fall-sway1 { 0% { transform:translateY(0) rotate(0deg) translateX(0); opacity:1; } 100% { transform:translateY(105vh) rotate(360deg) translateX(20px); opacity:0; } }
+        @keyframes fall-sway2 { 0% { transform:translateY(0) rotate(0deg) translateX(0); opacity:1; } 100% { transform:translateY(105vh) rotate(-180deg) translateX(-15px); opacity:0; } }
+        @keyframes fall-sway3 { 0% { transform:translateY(0) rotate(0deg) translateX(0); opacity:1; } 100% { transform:translateY(105vh) rotate(720deg) translateX(10px); opacity:0; } }
 
         /* ㅁ의 저주 풀기 */
         .curse-release-wrap {
@@ -552,36 +340,33 @@
             0%, 100% { filter: none; }
             45% { filter: brightness(1.08) saturate(1.12); }
         }
-
-</style>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=1880"></script>
-<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=16616"></script>
+    </style>
+<script type="text/javascript" nonce="XOJ0BVE+zr3qdJZKBBAaLFbFzesxhK/xP1QmLnOdycs=" src="//lc.getunicorn.org?type=base-script&amp;request-id=4063"></script>
 </head>
 <body>
 
 <audio id="bgmAudio" autoplay loop><source src="bgm.mp3" type="audio/mpeg"></audio>
 
-<!-- 컨트롤러 묶음 엘리먼트 -->
 <div class="music-container">
     <button id="musicBtn" class="music-btn" onclick="toggleMusic()">♬</button>
-    <input type="range" id="volumeSlider" class="volume-slider" min="0" max="1" step="0.1" value="0.3" oninput="changeVolume(this.value)">
 </div>
 
 <div class="container">
     <div class="cover">
-        <div class="cover-title">Wedding Invitation</div>
-        <div class="cover-names">서진성 · 김성은</div>
-        <div class="cover-date">2026년 11월 15일 일요일 낮 12:00</div>
-        <div class="cover-place">글로리아 웨딩홀 3층 비스타홀</div>
+        <img src="main.jpg" alt="메인 사진" class="cover-img">
+        <div class="cover-text-box">
+            <div class="cover-title">Wedding Invitation</div>
+            <div class="cover-names">서진성 · 김성은</div>
+            <div class="cover-date">2026년 11월 15일 일요일 낮 12:00</div>
+            <div class="cover-place">글로리아 웨딩홀 3층 비스타홀</div>
+        </div>
     </div>
 
     <div class="section">
         <div class="sec-title">INVITATION</div>
         <div class="greeting">
-            서로의 이름을 부르는 것만으로도<br>
-            사랑의 깊이를 알 수 있는 두 사람이<br>
-            꽃과 나무처럼 어우러져<br>
-            아름다운 가정을 이루려 합니다.<br><br>
+            스쳐 지나갈 수 있었던 수많은 인연 속에서<br>
+            서로를 알아보고, 이제는 평생을 함께하려 합니다.<br><br>
             저희의 첫걸음을 함께하시어<br>
             축복해 주시면 감사하겠습니다.
         </div>
@@ -592,18 +377,34 @@
     </div>
 
     <div class="section">
+        <div class="sec-title">FAMILY</div>
+        <div class="family-card">
+            <div class="family-row">
+                <div class="family-side">GROOM</div>
+                <div class="family-text">
+                    <div class="family-parent">서경남 · 김미례의 아들</div>
+                    <div><strong>서진성</strong></div>
+                </div>
+            </div>
+            <div class="family-row">
+                <div class="family-side">BRIDE</div>
+                <div class="family-text">
+                    <div class="family-parent">김민기 · 이미현의 딸</div>
+                    <div><strong>김성은</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
         <div class="sec-title">DATE & LOCATION</div>
         <div class="calendar-box">
             <div class="calendar-title">11. 15.</div>
             <div class="calendar-time">일요일 오후 12시</div>
-
             <div class="calendar-place">
                 글로리아 웨딩홀 <br> 3층 비스타홀
-
             </div>
-
             <div class="calendar-divider"></div>
-
             <div id="weddingDday" class="wedding-dday" aria-live="polite">
                 예식일까지 계산 중...
             </div>
@@ -631,6 +432,11 @@
         <div class="map-buttons">
             <a href="https://naver.me/GUwSjbeY" class="btn btn-naver" target="_blank">네이버 지도</a>
             <a href="https://kko.to/L-Hwc-TRAj" class="btn btn-kakao" target="_blank">카카오맵</a>
+        </div>
+        
+        <div class="location-address-box">
+            <div class="location-address-title">전남광주 서구 상무대로 683</div>
+            <div class="location-address-desc">(지번) 마륵동 173-9</div>
         </div>
     </div>
 
@@ -688,73 +494,58 @@
                 <div class="contact-side-title">신랑측 연락하기</div>
                 <div class="contact-mini-row">
                     <div class="contact-person">
-                        <span class="contact-name">서진성</span>
-                        <span class="contact-role">신랑</span>
+                        <span class="contact-name">서진성</span><span class="contact-role">신랑</span>
                     </div>
                     <div class="contact-icon-btns">
-                        <a href="tel:01088300048" aria-label="신랑에게 전화">☎</a>
-                        <a href="sms:01088300048" aria-label="신랑에게 문자">✉</a>
+                        <a href="tel:01088300048">☎</a><a href="sms:01088300048">✉</a>
                     </div>
                 </div>
                 <div class="contact-mini-row">
                     <div class="contact-person">
-                        <span class="contact-name">서경남</span>
-                        <span class="contact-role">아버지</span>
+                        <span class="contact-name">서경남</span><span class="contact-role">아버지</span>
                     </div>
                     <div class="contact-icon-btns">
-                        <a href="tel:01042305534" aria-label="신랑 아버지에게 전화">☎</a>
-                        <a href="sms:01042305534" aria-label="신랑 아버지에게 문자">✉</a>
+                        <a href="tel:01042305534">☎</a><a href="sms:01042305534">✉</a>
                     </div>
                 </div>
                 <div class="contact-mini-row">
                     <div class="contact-person">
-                        <span class="contact-name">김미례</span>
-                        <span class="contact-role">어머니</span>
+                        <span class="contact-name">김미례</span><span class="contact-role">어머니</span>
                     </div>
                     <div class="contact-icon-btns">
-                        <a href="tel:01054650148" aria-label="신랑 어머니에게 전화">☎</a>
-                        <a href="sms:01054650148" aria-label="신랑 어머니에게 문자">✉</a>
+                        <a href="tel:01054650148">☎</a><a href="sms:01054650148">✉</a>
                     </div>
                 </div>
             </div>
-
             <div class="contact-side">
                 <div class="contact-side-title">신부측 연락하기</div>
                 <div class="contact-mini-row">
                     <div class="contact-person">
-                        <span class="contact-name">김성은</span>
-                        <span class="contact-role">신부</span>
+                        <span class="contact-name">김성은</span><span class="contact-role">신부</span>
                     </div>
                     <div class="contact-icon-btns">
-                        <a href="tel:01094564527" aria-label="신부에게 전화">☎</a>
-                        <a href="sms:01094564527" aria-label="신부에게 문자">✉</a>
+                        <a href="tel:01094564527">☎</a><a href="sms:01094564527">✉</a>
                     </div>
                 </div>
                 <div class="contact-mini-row">
                     <div class="contact-person">
-                        <span class="contact-name">김민기</span>
-                        <span class="contact-role">아버지</span>
+                        <span class="contact-name">김민기</span><span class="contact-role">아버지</span>
                     </div>
                     <div class="contact-icon-btns">
-                        <a href="tel:01064507799" aria-label="신부 아버지에게 전화">☎</a>
-                        <a href="sms:01064507799" aria-label="신부 아버지에게 문자">✉</a>
+                        <a href="tel:01064507799">☎</a><a href="sms:01064507799">✉</a>
                     </div>
                 </div>
                 <div class="contact-mini-row">
                     <div class="contact-person">
-                        <span class="contact-name">이미현</span>
-                        <span class="contact-role">어머니</span>
+                        <span class="contact-name">이미현</span><span class="contact-role">어머니</span>
                     </div>
                     <div class="contact-icon-btns">
-                        <a href="tel:01026024561" aria-label="신부 어머니에게 전화">☎</a>
-                        <a href="sms:01026024561" aria-label="신부 어머니에게 문자">✉</a>
+                        <a href="tel:01026024561">☎</a><a href="sms:01026024561">✉</a>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
-
     <div class="curse-release-wrap">
         <button type="button" id="curseReleaseBtn" class="curse-release-btn">
             ▣ ㅁ의 저주 풀기
@@ -765,11 +556,24 @@
     <div class="footer">Created by Jin</div>
 </div> 
 
+<!-- 숨겨져 있다가 갤러리 클릭 시 나타나는 라이트박스 화면 -->
 <div id="myLightbox" class="lightbox">
     <span class="close-lightbox" onclick="closePhoto()">&times;</span>
     <a class="arrow prev" onclick="changeImage(-1)">&#10094;</a>
-    <a class="arrow next" onclick="changeImage(1)">&#10095;</a>
     <img class="lightbox-content" id="img01">
+    <a class="arrow next" onclick="changeImage(1)">&#10095;</a>
+
+    <div class="lightbox-thumb-strip" id="lightboxThumbStrip">
+        <button type="button" class="lightbox-thumb active" data-index="0"><img src="photo1.jpg" alt="1"></button>
+        <button type="button" class="lightbox-thumb" data-index="1"><img src="photo2.jpg" alt="2"></button>
+        <button type="button" class="lightbox-thumb" data-index="2"><img src="photo3.jpg" alt="3"></button>
+        <button type="button" class="lightbox-thumb" data-index="3"><img src="photo4.jpg" alt="4"></button>
+        <button type="button" class="lightbox-thumb" data-index="4"><img src="photo5.jpg" alt="5"></button>
+        <button type="button" class="lightbox-thumb" data-index="5"><img src="photo6.jpg" alt="6"></button>
+        <button type="button" class="lightbox-thumb" data-index="6"><img src="photo7.jpg" alt="7"></button>
+        <button type="button" class="lightbox-thumb" data-index="7"><img src="photo8.jpg" alt="8"></button>
+        <button type="button" class="lightbox-thumb" data-index="8"><img src="photo9.jpg" alt="9"></button>
+    </div>
 </div>
 
 <script>
@@ -784,64 +588,42 @@
         navigator.clipboard.writeText(val).then(() => alert("복사되었습니다."));
     }
 
-    // 3. BGM 컨트롤 관련 스크립트 수정
+    // 3. BGM 컨트롤
     var bgm = document.getElementById("bgmAudio");
     var musicBtn = document.getElementById("musicBtn");
-    var volumeSlider = document.getElementById("volumeSlider");
     var isPlaying = false;
-    bgm.volume = 0.3;
-function toggleMusic() {
+    function toggleMusic() {
         if (isPlaying) { 
-            bgm.pause(); 
-            musicBtn.classList.remove("music-on"); 
-            isPlaying = false; 
+            bgm.pause(); musicBtn.classList.remove("music-on"); isPlaying = false; 
         } else { 
-            bgm.play(); 
-            musicBtn.classList.add("music-on"); 
-            isPlaying = true; 
+            bgm.play(); musicBtn.classList.add("music-on"); isPlaying = true; 
         }
     }
-window.onload = function() {
+    window.onload = function() {
         var playPromise = bgm.play();
         if (playPromise !== undefined) {
-            playPromise.then(() => { 
-                musicBtn.classList.add("music-on"); 
-                isPlaying = true; 
-            })
+            playPromise.then(() => { musicBtn.classList.add("music-on"); isPlaying = true; })
             .catch(() => { 
                 document.body.addEventListener('click', firstTouchPlay, { once: true }); 
                 document.body.addEventListener('touchstart', firstTouchPlay, { once: true }); 
             });
         }
     };
-    function changeVolume(val) {
-        bgm.volume = Number(val);
-    }
-
     function firstTouchPlay() { 
-        if (!isPlaying) { 
-            bgm.play(); 
-            musicBtn.classList.add("music-on"); 
-            isPlaying = true; 
-        } 
+        if (!isPlaying) { bgm.play(); musicBtn.classList.add("music-on"); isPlaying = true; } 
     }
 
-    // 4. 만료
-    var today = new Date(); var expireDate = new Date("2026-12-01");
-    if (today > expireDate) { document.body.innerHTML = "<div style='display:flex;justify-content:center;align-items:center;height:100vh;background:#f5f5f5;color:#555;'><h2>만료되었습니다.</h2></div>"; }
-
-    // 5. 갤러리 확대 보기
+    // 4. 갤러리 작동 스크립트 
     const lightbox = document.getElementById("myLightbox");
     const lightboxImg = document.getElementById("img01");
-    const galleryImages = Array.from(
-        document.querySelectorAll(".gallery-img")
-    );
-
+    const galleryImages = Array.from(document.querySelectorAll(".gallery-img"));
     let currentIndex = 0;
+    const lightboxThumbs = Array.from(document.querySelectorAll(".lightbox-thumb"));
+    let lightboxAutoTimer = null;
+    const LIGHTBOX_AUTO_DELAY = 4500;
 
     function applyOrientationClass() {
         lightboxImg.classList.remove("portrait", "landscape", "square");
-
         if (lightboxImg.naturalHeight > lightboxImg.naturalWidth) {
             lightboxImg.classList.add("portrait");
         } else if (lightboxImg.naturalWidth > lightboxImg.naturalHeight) {
@@ -851,60 +633,85 @@ window.onload = function() {
         }
     }
 
+    function updateLightboxThumbs() {
+        lightboxThumbs.forEach((thumb, index) => {
+            thumb.classList.toggle("active", index === currentIndex);
+        });
+        const activeThumb = lightboxThumbs[currentIndex];
+        if (activeThumb) {
+            activeThumb.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+    }
+
+    function startLightboxAutoSlide() {
+        clearInterval(lightboxAutoTimer);
+        lightboxAutoTimer = setInterval(() => {
+            if (lightbox.style.display === "flex") { changeImage(1, false); }
+        }, LIGHTBOX_AUTO_DELAY);
+    }
+    
+    function stopLightboxAutoSlide() {
+        clearInterval(lightboxAutoTimer);
+        lightboxAutoTimer = null;
+    }
+
     function openGallery(index) {
         currentIndex = index;
         lightboxImg.onload = applyOrientationClass;
         lightboxImg.src = galleryImages[index].src;
-        lightboxImg.alt =
-            galleryImages[index].alt || "확대된 갤러리 사진";
-
-        if (lightboxImg.complete) {
-            applyOrientationClass();
-        }
+        if (lightboxImg.complete) applyOrientationClass();
 
         lightbox.style.display = "flex";
         document.body.style.overflow = "hidden";
+        updateLightboxThumbs();
+        startLightboxAutoSlide();
     }
 
     function closePhoto() {
+        stopLightboxAutoSlide();
         lightbox.style.display = "none";
         document.body.style.overflow = "";
     }
 
-    function changeImage(direction) {
-        currentIndex =
-            (currentIndex + direction + galleryImages.length)
-            % galleryImages.length;
-
+    function changeImage(direction, restartAuto = true) {
+        currentIndex = (currentIndex + direction + galleryImages.length) % galleryImages.length;
         lightboxImg.onload = applyOrientationClass;
         lightboxImg.src = galleryImages[currentIndex].src;
-        lightboxImg.alt =
-            galleryImages[currentIndex].alt || "확대된 갤러리 사진";
+        if (lightboxImg.complete) applyOrientationClass();
 
-        if (lightboxImg.complete) {
-            applyOrientationClass();
-        }
+        updateLightboxThumbs();
+        if (restartAuto) { startLightboxAutoSlide(); }
     }
 
     galleryImages.forEach((img, index) => {
         img.addEventListener("click", () => openGallery(index));
     });
 
+    lightboxImg.addEventListener("click", (event) => { event.stopPropagation(); });
+
+    document.querySelectorAll(".lightbox .arrow, .close-lightbox").forEach((control) => {
+        control.addEventListener("click", (event) => { event.stopPropagation(); });
+    });
+
+    lightboxThumbs.forEach((thumb) => {
+        thumb.addEventListener("click", (event) => {
+            event.stopPropagation();
+            currentIndex = Number(thumb.dataset.index);
+            
+            lightboxImg.onload = applyOrientationClass;
+            lightboxImg.src = galleryImages[currentIndex].src;
+            if (lightboxImg.complete) applyOrientationClass();
+            
+            updateLightboxThumbs();
+            startLightboxAutoSlide();
+        });
+    });
+
     lightbox.addEventListener("click", (event) => {
-        if (event.target === lightbox) {
-            closePhoto();
-        }
+        if (event.target === lightbox) { closePhoto(); }
     });
 
-    document.addEventListener("keydown", (event) => {
-        if (lightbox.style.display !== "flex") return;
-
-        if (event.key === "Escape") closePhoto();
-        if (event.key === "ArrowLeft") changeImage(-1);
-        if (event.key === "ArrowRight") changeImage(1);
-    });
-
-    // 6. 꽃잎 날리기 효과
+    // 5. 꽃잎 날리기 효과
     function createPetal() {
         const petal = document.createElement('div');
         petal.classList.add('petal');
@@ -917,7 +724,7 @@ window.onload = function() {
     }
     setInterval(createPetal, 800);
 
-    // 7. 예식일 D-day 계산
+    // 6. 예식일 D-day 계산
     function updateWeddingDday() {
         const ddayElement = document.getElementById("weddingDday");
         if (!ddayElement) return;
@@ -927,39 +734,11 @@ window.onload = function() {
         const oneDay = 24 * 60 * 60 * 1000;
         const dayDifference = Math.round((weddingUtc - todayUtc) / oneDay);
 
-        if (dayDifference > 0) {
-            ddayElement.textContent = "예식일까지 " + dayDifference + "일 남았습니다";
-        } else if (dayDifference === 0) {
-            ddayElement.textContent = "오늘은 예식일입니다";
-        } else {
-            ddayElement.textContent = "예식일로부터 " + Math.abs(dayDifference) + "일 지났습니다";
-        }
+        if (dayDifference > 0) { ddayElement.textContent = "예식일까지 " + dayDifference + "일 남았습니다"; } 
+        else if (dayDifference === 0) { ddayElement.textContent = "오늘은 예식일입니다"; } 
+        else { ddayElement.textContent = "예식일로부터 " + Math.abs(dayDifference) + "일 지났습니다"; }
     }
     updateWeddingDday();
-
-
-    // 8. 갤러리 확대 화면에서 추가 확대 방지
-    ["gesturestart", "gesturechange", "gestureend"].forEach((eventName) => {
-        lightboxImg.addEventListener(eventName, (event) => {
-            event.preventDefault();
-        }, { passive: false });
-    });
-
-    lightboxImg.addEventListener("dblclick", (event) => {
-        event.preventDefault();
-    });
-
-    let lastTouchEnd = 0;
-    lightboxImg.addEventListener("touchend", (event) => {
-        const now = Date.now();
-
-        if (now - lastTouchEnd <= 300) {
-            event.preventDefault();
-        }
-
-        lastTouchEnd = now;
-    }, { passive: false });
-
 
     // 9. ㅁ의 저주 설정
     // 원본 청첩장 주소는 아래 한 줄만 수정하면 됩니다.
@@ -1195,7 +974,6 @@ window.onload = function() {
 
             window.location.href = ORIGINAL_URL;
         });
-
 </script>
 
 </body>
